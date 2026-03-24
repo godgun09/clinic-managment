@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}My Schedule - Neural Clinic{% endblock %}
+
+{% block extra_css %}
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
+<style>
+    :root {
+        --fc-border-color: rgba(255,255,255,0.1);
+        --fc-today-bg-color: rgba(251, 191, 36, 0.1);
+    }
+    #calendar {
+        background: var(--glass);
+        padding: 25px;
+        border-radius: 20px;
+        color: var(--text-dark);
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    .fc-event { cursor: pointer; padding: 3px; font-weight: 600; }
+    .fc-toolbar-title { font-weight: 800 !important; color: var(--accent); }
+    .fc-button-primary { background-color: var(--primary) !important; border: none !important; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="fas fa-calendar-alt me-3 text-warning"></i>Neural Schedule</h2>
+    <a href="{{ url_for('main.book_appointment') }}" class="btn btn-warning shadow-sm">
+        <i class="fas fa-plus me-2"></i>Book New
+    </a>
+</div>
+
+<div id='calendar' class="shadow-sm"></div>
+
+<div class="modal fade" id="eventModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header bg-dark text-warning">
+                <h5 class="modal-title fw-bold">Appointment Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <p><strong>Doctor:</strong> <span id="modalDoc"></span></p>
+                <p><strong>Status:</strong> <span id="modalStatus" class="badge"></span></p>
+                <p><strong>Time:</strong> <span id="modalTime"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            themeSystem: 'bootstrap5',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek'
+            },
+            events: '/api/patient/appointments', // Fetches data from our Python route
+            eventClick: function(info) {
+                // Show details in a modal
+                document.getElementById('modalDoc').innerText = info.event.extendedProps.doctor;
+                document.getElementById('modalStatus').innerText = info.event.extendedProps.status;
+                document.getElementById('modalTime').innerText = info.event.start.toLocaleString();
+                
+                var myModal = new bootstrap.Modal(document.getElementById('eventModal'));
+                myModal.show();
+            }
+        });
+        calendar.render();
+    });
+</script>
+{% endblock %}

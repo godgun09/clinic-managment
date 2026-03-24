@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Dr. {{ doctor.user.name }} - Patient List | HMS{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4 align-items-center">
+        <div class="col">
+            <h2 class="fw-bold mb-0">
+                <i class="fas fa-user-md text-primary me-2"></i> 
+                Dr. {{ doctor.user.name }}
+            </h2>
+            <p class="text-muted mb-0">
+                <i class="fas fa-certificate me-1"></i> {{ doctor.specialization }}
+                {% if doctor.license_number %}
+                    <span class="mx-2">|</span> License: {{ doctor.license_number }}
+                {% endif %}
+            </p>
+        </div>
+        <div class="col-auto">
+            <a href="{{ url_for('main.admin_dashboard') }}" class="btn btn-outline-secondary shadow-sm">
+                <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-bottom py-3">
+            <h5 class="mb-0 fw-bold"><i class="fas fa-users text-muted me-2"></i>Assigned Patients ({{ appointments|length }})</h5>
+        </div>
+        <div class="card-body p-0">
+            {% if appointments %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Patient Name</th>
+                                <th>Contact Information</th>
+                                <th>Next Appointment</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appt in appointments %}
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-bold">{{ appt.patient.user.name }}</div>
+                                    <small class="text-muted">Patient ID: #{{ appt.patient.id }}</small>
+                                </td>
+                                <td>{{ appt.patient.user.email }}</td>
+                                <td>
+                                    <div>{{ appt.date.strftime('%d %b, %Y') }}</div>
+                                    <small class="text-muted">{{ appt.time.strftime('%I:%M %p') }}</small>
+                                </td>
+                                <td><span class="text-muted">{{ appt.reason or 'Consultation' }}</span></td>
+                                <td>
+                                    <span class="badge {% if appt.status == 'Booked' %}bg-primary-subtle text-primary border-primary-subtle{% else %}bg-light text-dark border{% endif %} border">
+                                        {{ appt.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-user-slash fa-3x text-light mb-3"></i>
+                    <p class="text-muted">No patient records found for this doctor.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Professional Styling */
+    .table thead th { font-size: 11px; text-transform: uppercase; color: #636c76; font-weight: 700; border-top: none; }
+    .badge { padding: 6px 10px; font-weight: 600; border-radius: 4px; }
+    .card { border-radius: 8px; }
+</style>
+{% endblock %}

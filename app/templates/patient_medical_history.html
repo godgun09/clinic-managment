@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Medical History - Neural Clinic{% endblock %}
+
+{% block extra_css %}
+<style>
+    .header-section {
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 15px;
+        margin-bottom: 30px;
+    }
+
+    .history-card {
+        background: var(--glass);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+    }
+
+    [data-theme="dark"] .history-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .history-card:hover {
+        transform: translateY(-5px);
+        border-left: 5px solid var(--accent);
+    }
+
+    .diagnosis-tag {
+        background: rgba(251, 191, 36, 0.15);
+        color: #b45309;
+        padding: 5px 15px;
+        border-radius: 8px;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    [data-theme="dark"] .diagnosis-tag { color: var(--accent); }
+
+    .prescription-box {
+        background: var(--primary);
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    @media print {
+        .btn, nav, footer { display: none !important; }
+        .history-card { border: 1px solid #000; break-inside: avoid; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="header-section d-flex justify-content-between align-items-center">
+    <h2 class="fw-bold mb-0">
+        <i class="fas fa-microscope me-3 text-warning"></i>Medical History
+    </h2>
+    <button class="btn btn-warning shadow-sm" onclick="window.print()">
+        <i class="fas fa-file-pdf me-2"></i>Export Records
+    </button>
+</div>
+
+<div class="history-list">
+    {% for record in history %}
+    <div class="history-card shadow-sm">
+        <div class="row g-4">
+            <div class="col-md-3 border-end">
+                <div class="text-muted small uppercase fw-bold">
+                    <i class="far fa-calendar-alt me-2"></i>{{ record.appointment.date.strftime('%d-%m-%Y') }}
+                </div>
+                <h5 class="mt-2 fw-bold">Dr. {{ record.doctor.user.name }}</h5>
+                <span class="badge bg-success-subtle text-success border border-success px-3">Verified Record</span>
+            </div>
+
+            <div class="col-md-5 px-md-4">
+                <div class="diagnosis-tag mb-2">Diagnosis: {{ record.diagnosis }}</div>
+                <p class="text-muted small">
+                    <strong>Notes:</strong> {{ record.notes if record.notes else 'Routine checkup completed.' }}
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <div class="prescription-box">
+                    <div class="small opacity-75 mb-1 text-uppercase fw-bold">Prescription</div>
+                    <div><i class="fas fa-pills me-2 text-warning"></i>{{ record.prescription }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-folder-open fa-4x text-muted opacity-25 mb-3"></i>
+        <h4 class="text-muted">No Records Found</h4>
+        <p class="text-muted">Your treatment history will appear here once a doctor completes your session.</p>
+        <a href="{{ url_for('main.patient_dashboard') }}" class="btn btn-outline-warning mt-3">Back to Dashboard</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

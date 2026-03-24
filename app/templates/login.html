@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Neural Clinic{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Center the login card on the page */
+    .login-wrapper {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        background: var(--glass);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        width: 100%;
+        max-width: 450px;
+        animation: slideUp 0.7s ease-out;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-header i {
+        font-size: 3rem;
+        color: var(--accent);
+        margin-bottom: 15px;
+        filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.4));
+    }
+
+    .login-header h2 {
+        font-weight: 800;
+        color: var(--text-dark);
+        letter-spacing: -1px;
+    }
+
+    .form-floating > .form-control:focus ~ label,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label {
+        color: var(--primary-light);
+    }
+
+    .btn-login {
+        background: linear-gradient(135deg, var(--accent) 0%, #d97706 100%);
+        color: #0f172a !important;
+        border: none;
+        font-weight: 700;
+        padding: 12px;
+        border-radius: 10px;
+        width: 100%;
+        margin-top: 20px;
+        transition: 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(251, 191, 36, 0.4);
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 25px;
+        color: var(--text-light);
+        font-size: 0.95rem;
+    }
+
+    .register-link a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .register-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="login-header">
+            <i class="fas fa-fingerprint"></i>
+            <h2>Welcome Back</h2>
+            <p class="text-muted">Access your Neural Clinic Portal</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('main.login') }}">
+            {% if form %}{{ form.hidden_tag() }}{% endif %}
+
+            <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                <label for="email"><i class="fas fa-envelope me-2"></i>Email address</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                <label for="password"><i class="fas fa-lock me-2"></i>Password</label>
+            </div>
+
+            <div class="d-flex justify-content-between mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                    <label class="form-check-label small text-muted" for="remember">Remember me</label>
+                </div>
+                <a href="#" class="small text-muted">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-login shadow-sm">
+                Login to System <i class="fas fa-arrow-right ms-2"></i>
+            </button>
+        </form>
+
+        <div class="register-link">
+            Don't have an account? <a href="{{ url_for('main.register') }}">Register here</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

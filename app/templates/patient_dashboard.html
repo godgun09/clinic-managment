@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Dashboard - Neural Clinic{% endblock %}
+
+{% block content %}
+<h1 class="page-title"><i class="fas fa-user-circle"></i> Welcome, {{ current_user.name }}</h1>
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <i class="fas fa-calendar-check"></i> My Upcoming Appointments
+            </div>
+            <div class="card-body">
+                {% if appointments %}
+                    <div class="list-group">
+                        {% for appt in appointments %}
+                            <div class="list-group-item list-group-item-action flex-column align-items-start">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h5 class="mb-1">Dr. {{ appt.doctor.user.name }}</h5>
+                                    <span class="badge {% if appt.status == 'High Priority' %}bg-warning text-dark{% else %}bg-info{% endif %}">
+                                        {{ appt.status }}
+                                    </span>
+                                </div>
+                                <p class="mb-1 text-muted"><i class="far fa-clock"></i> {{ appt.date }} at {{ appt.time }}</p>
+                                <div class="mt-2">
+                                    <a href="{{ url_for('main.cancel_appointment', appointment_id=appt.id) }}" 
+                                       class="btn btn-sm btn-outline-danger" 
+                                       onclick="return confirm('Are you sure you want to cancel?')">
+                                        Cancel Appointment
+                                    </a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-muted">No appointments found in Centralized EMR Storage.</p>
+                        <a href="{{ url_for('main.book_appointment') }}" class="btn btn-primary">Book Now</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <i class="fas fa-bolt"></i> Quick Actions
+            </div>
+            <div class="card-body p-2">
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('main.search_doctors') }}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-search text-primary me-2"></i> Find a Specialist
+                    </a>
+                    <a href="{{ url_for('main.book_appointment') }}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-plus-circle text-success me-2"></i> Book New Appointment
+                    </a>
+                    <a href="{{ url_for('main.medical_history') }}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-file-alt text-info me-2"></i> View Medical History
+                    </a>
+                    <a href="{{ url_for('main.edit_patient_profile') }}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-user-edit text-warning me-2"></i> Update Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

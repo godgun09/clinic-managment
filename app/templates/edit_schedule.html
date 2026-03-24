@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Set Your Availability</h4>
+        </div>
+        <div class="card-body">
+            <form action="{{ url_for('main.edit_schedule') }}" method="POST">
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" name="date" class="form-control" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Morning Slot</label>
+                        <input type="text" name="morning" class="form-control" placeholder="09:00-12:00">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Afternoon Slot</label>
+                        <input type="text" name="afternoon" class="form-control" placeholder="02:00-05:00">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Evening Slot</label>
+                        <input type="text" name="evening" class="form-control" placeholder="OFF">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">Save Schedule</button>
+                <a href="{{ url_for('main.doctor_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
