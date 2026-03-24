@@ -125,10 +125,6 @@ def admin_dashboard():
         'total_patients': total_patients,
         'total_appointments': total_appointments,
         'upcoming_appointments': upcoming_appointments,
-        'gettotaldoctors': total_doctors,
-        'gettotalpatients': total_patients,
-        'gettotalappointments': total_appointments,
-        'getupcomingappointments': upcoming_appointments
     }
     
     return render_template('admin_dashboard.html', stats=stats)

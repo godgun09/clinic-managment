@@ -213,37 +213,37 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="fw-bold">2025-12-06 (Sat)</td>
+                                    <td class="fw-bold">2026-12-06 (Sat)</td>
                                     <td class="text-center"><span class="badge bg-success">09:00-12:00</span></td>
                                     <td class="text-center"><span class="badge bg-success">02:00-05:00</span></td>
                                     <td class="text-center"><span class="badge bg-danger">OFF</span></td>
                                 </tr>
                                 <tr>
-                                    <td class="fw-bold">2025-12-07 (Sun)</td>
+                                    <td class="fw-bold">2026-12-07 (Sun)</td>
                                     <td class="text-center"><span class="badge bg-danger">OFF</span></td>
                                     <td class="text-center"><span class="badge bg-danger">OFF</span></td>
                                     <td class="text-center"><span class="badge bg-danger">OFF</span></td>
                                 </tr>
                                 <tr>
-                                    <td class="fw-bold">2025-12-08 (Mon)</td>
+                                    <td class="fw-bold">2026-12-08 (Mon)</td>
                                     <td class="text-center"><span class="badge bg-success">09:00-12:00</span></td>
                                     <td class="text-center"><span class="badge bg-warning">02:00-05:00</span></td>
                                     <td class="text-center"><span class="badge bg-danger">OFF</span></td>
                                 </tr>
                                 <tr>
-                                    <td class="fw-bold">2025-12-09 (Tue)</td>
+                                    <td class="fw-bold">2026-12-09 (Tue)</td>
                                     <td class="text-center"><span class="badge bg-success">09:00-12:00</span></td>
                                     <td class="text-center"><span class="badge bg-success">02:00-05:00</span></td>
                                     <td class="text-center"><span class="badge bg-success">05:00-08:00</span></td>
                                 </tr>
                                 <tr>
-                                    <td class="fw-bold">2025-12-10 (Wed)</td>
+                                    <td class="fw-bold">2026-12-10 (Wed)</td>
                                     <td class="text-center"><span class="badge bg-success">09:00-12:00</span></td>
                                     <td class="text-center"><span class="badge bg-success">02:00-05:00</span></td>
                                     <td class="text-center"><span class="badge bg-danger">OFF</span></td>
                                 </tr>
                                 <tr>
-                                    <td class="fw-bold">2025-12-11 (Thu)</td>
+                                    <td class="fw-bold">2026-12-11 (Thu)</td>
                                     <td class="text-center"><span class="badge bg-success">09:00-12:00</span></td>
                                     <td class="text-center"><span class="badge bg-success">02:00-05:00</span></td>
                                     <td class="text-center"><span class="badge bg-success">05:00-08:00</span></td>
@@ -252,8 +252,8 @@
                         </table>
                     </div>
                     <div class="mt-3">
-                        <a href="{{ url_for('main.edit_schedule') }}" class="btn">Edit Schedule</a>
-                            <i class="fas fa-edit"></i>
+                        <button class="btn btn-secondary" disabled>
+                            <i class="fas fa-edit"></i> Edit Schedule
                         </button>
                     </div>
                 </div>
@@ -264,7 +264,6 @@
     <!-- Quick Action Buttons -->
     <div class="row mb-4">
         <div class="col-md-12">
-        
             <a href="{{ url_for('main.doctor_appointments') }}" class="btn btn-primary">
                 <i class="fas fa-calendar-alt"></i> View All Appointments
             </a>

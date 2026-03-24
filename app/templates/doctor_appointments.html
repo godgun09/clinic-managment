@@ -27,9 +27,7 @@
                     <tbody>
                         {% for appointment in appointments %}
                         <tr>
-                        The issue is with the path separator. On PowerShell, use backslashes and .ps1 extension. Here's the correct command:
                         
-                        Or if that doesn't work 
                             <td><strong>{{ appointment.patient.user.name }}</strong></td>
                             <td>{{ appointment.date.strftime('%d-%m-%Y') }}</td>
                             <td>{{ appointment.time }}</td>

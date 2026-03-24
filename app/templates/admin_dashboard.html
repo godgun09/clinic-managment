@@ -1,222 +1,83 @@
+
 {% extends "base.html" %}
 
-{% block title %}Admin Dashboard - Neural Clinic{% endblock %}
-
-{% block extra_css %}
-<style>
-    /* Professional GitHub-Style Aesthetic - Restored & Optimized */
-    :root {
-        --gh-bg: #f6f8fa;
-        --gh-border: #d0d7de;
-        --gh-text: #1f2328;
-        --gh-blue: #0969da;
-    }
-
-    body {
-        background-color: var(--gh-bg);
-        color: var(--gh-text);
-    }
-
-    .stats-grid { 
-        display: grid; 
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
-        gap: 20px; 
-        margin-bottom: 30px; 
-    }
-
-    .stat-card { 
-        background: white; 
-        border: 1px solid var(--gh-border); 
-        border-radius: 8px; 
-        padding: 24px; 
-        transition: border-color 0.2s; 
-        display: flex; 
-        align-items: center; 
-        cursor: pointer; 
-    }
-
-    .stat-card:hover { 
-        border-color: var(--gh-blue); 
-    }
-
-    .stat-icon { 
-        width: 50px; 
-        height: 50px; 
-        background: #f6f8fa; 
-        border-radius: 8px; 
-        display: flex; 
-        align-items: center; 
-        justify-content: center; 
-        font-size: 1.4rem; 
-        color: #636c76; 
-        margin-right: 15px; 
-        border: 1px solid var(--gh-border);
-    }
-
-    .stat-details h3 { 
-        color: var(--gh-text); 
-        font-size: 1.8rem; 
-        font-weight: 600; 
-        margin: 0; 
-    }
-
-    .stat-details p { 
-        color: #636c76; 
-        margin: 0; 
-        text-transform: uppercase; 
-        font-size: 0.75rem; 
-        letter-spacing: 0.5px; 
-        font-weight: 600;
-    }
-
-    .info-panel { 
-        background: white; 
-        border-radius: 8px; 
-        padding: 25px; 
-        border: 1px solid var(--gh-border); 
-    }
-
-    /* Fixed Layout for Staff Table */
-    .staff-table-container {
-        background: white;
-        border: 1px solid var(--gh-border);
-        border-radius: 8px;
-        margin-top: 24px;
-        overflow: hidden;
-    }
-</style>
-{% endblock %}
+{% block title %}Admin Dashboard - HMS{% endblock %}
 
 {% block content %}
-<div class="d-flex align-items-center justify-content-between mb-4">
-    <h2 class="fw-bold mb-0"><i class="fas fa-shield-alt me-3 text-primary"></i>Admin Dashboard</h2>
+<h1 class="page-title"><i class="fas fa-chart-line"></i> Admin Dashboard</h1>
+
+<div class="dashboard-stats">
+    <a href="{{ url_for('main.manage_doctors') }}" class="stat-card text-decoration-none">
+        <i class="fas fa-user-md"></i>
+        <h3>Total Doctors</h3>
+        <div class="stat-number">{{ stats.get('total_doctors', 0) }}</div>
+    </a>
+    <a href="{{ url_for('main.manage_patients') }}" class="stat-card text-decoration-none">
+        <i class="fas fa-users"></i>
+        <h3>Total Patients</h3>
+        <div class="stat-number">{{ stats.get('total_patients', 0) }}</div>
+    </a>
+    <a href="{{ url_for('main.manage_appointments') }}" class="stat-card text-decoration-none">
+        <i class="fas fa-calendar-alt"></i>
+        <h3>Total Appointments</h3>
+        <div class="stat-number">{{ stats.get('total_appointments', 0) }}</div>
+    </a>
+    <a href="{{ url_for('main.manage_appointments') }}" class="stat-card text-decoration-none">
+        <i class="fas fa-clock"></i>
+        <h3>Upcoming Appointments</h3>
+        <div class="stat-number">{{ stats.get('upcoming_appointments', 0) }}</div>
+    </a>
 </div>
 
-<div class="stats-grid">
-    <div class="stat-card" data-bs-toggle="modal" data-bs-target="#doctorsModal">
-        <div class="stat-icon"><i class="fas fa-user-md"></i></div>
-        <div class="stat-details">
-            <h3>{{ stats.total_doctors }}</h3>
-            <p>Total Doctors</p>
-        </div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-icon"><i class="fas fa-hospital-user"></i></div>
-        <div class="stat-details">
-            <h3>{{ stats.total_patients }}</h3>
-            <p>Total Patients</p>
-        </div>
-    </div>
-
-    <div class="stat-card" data-bs-toggle="modal" data-bs-target="#appointmentsModal">
-        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
-        <div class="stat-details">
-            <h3>{{ stats.total_appointments }}</h3>
-            <p>Total Appointments</p>
-        </div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-icon"><i class="fas fa-clock"></i></div>
-        <div class="stat-details">
-            <h3>{{ stats.upcoming_appointments }}</h3>
-            <p>Upcoming Today</p>
-        </div>
-    </div>
-</div>
-
-<div class="row g-4">
-    <div class="col-lg-8">
-        <div class="info-panel shadow-sm">
-            <h5 class="fw-bold mb-4">System Control Center</h5>
-            <div class="d-flex flex-wrap gap-3">
-                <a href="{{ url_for('main.admin_dashboard') }}" class="btn btn-primary px-4">
-                    <i class="fas fa-sync-alt me-2"></i>Refresh Node Data
-                </a>
-                <a href="#" class="btn btn-outline-dark px-4">
-                    <i class="fas fa-file-medical-alt me-2"></i>System Registry
-                </a>
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-cog"></i> Quick Actions
             </div>
-        </div>
-        
-        <div class="staff-table-container shadow-sm">
-            <div class="bg-light p-3 border-bottom">
-                <h6 class="mb-0 fw-bold">Active Staff Directory</h6>
-            </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th class="ps-3">Doctor</th>
-                            <th>Department</th>
-                            <th class="text-end pe-3">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for doctor in doctors %}
-                        <tr>
-                            <td class="ps-3"><strong>Dr. {{ doctor.user.name }}</strong></td>
-                            <td><span class="badge bg-light text-dark border">{{ doctor.specialization }}</span></td>
-                            <td class="text-end pe-3">
-                                <a href="{{ url_for('main.admin_doctor_patients', doctor_id=doctor.id) }}" class="btn btn-sm btn-outline-primary">
-                                    View Patients
-                                </a>
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    
-    <div class="col-lg-4">
-        <div class="info-panel shadow-sm text-center py-4">
-            <div class="badge bg-success-subtle text-success mb-2 px-3 py-2 border border-success-subtle">SYSTEM ONLINE</div>
-            <p class="text-muted small mb-0">Neural connections verified. Database latency: 14ms.</p>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="appointmentsModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content border-0 shadow">
-            <div class="modal-header bg-light border-bottom">
-                <h5 class="modal-title fw-bold">Global Appointment Log</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body p-0">
-                <div class="quick-view-list">
-                    <table class="table table-hover mb-0">
-                        <thead class="table-light">
-                            <tr>
-                                <th class="ps-3">Patient</th>
-                                <th>Doctor</th>
-                                <th>Date</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for appt in appointments %}
-                            <tr>
-                                <td class="ps-3"><strong>{{ appt.patient.user.name }}</strong></td>
-                                <td>Dr. {{ appt.doctor.user.name }}</td>
-                                <td>{{ appt.date.strftime('%Y-%m-%d') }}</td>
-                                <td>
-                                    <span class="badge {% if appt.status == 'Booked' %}bg-primary{% elif appt.status == 'Completed' %}bg-success{% else %}bg-danger{% endif %}">
-                                        {{ appt.status }}
-                                    </span>
-                                </td>
-                            </tr>
-                            {% else %}
-                            <tr><td colspan="4" class="text-center p-4 text-muted">No system records found.</td></tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
+            <div class="card-body">
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <a href="{{ url_for('main.add_doctor') }}" class="btn btn-primary w-100 btn-lg">
+                            <i class="fas fa-plus"></i> Add Doctor
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('main.manage_doctors') }}" class="btn btn-info w-100 btn-lg">
+                            <i class="fas fa-list"></i> Manage Doctors
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('main.manage_patients') }}" class="btn btn-info w-100 btn-lg">
+                            <i class="fas fa-list"></i> Manage Patients
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('main.manage_appointments') }}" class="btn btn-info w-100 btn-lg">
+                            <i class="fas fa-list"></i> View Appointments
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-info-circle"></i> System Status
+            </div>
+            <div class="card-body">
+                <p><strong>Status:</strong> <span class="badge bg-success">Online</span></p>
+                <p><strong>Database:</strong> <span class="badge bg-success">Connected</span></p>
+                <p><strong>Admin User:</strong> <span class="badge bg-info">admin@hospital.com</span></p>
+                <p><strong>Departments:</strong> {{ stats.get('total_departments', 'N/A') }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <i class="fas fa-lightbulb"></i> 
+    <strong>Note:</strong> Click the buttons to manage doctors, patients, and appointments.
 </div>
 {% endblock %}

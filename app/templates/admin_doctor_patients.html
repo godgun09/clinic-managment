@@ -1,63 +1,76 @@
 {% extends "base.html" %}
 
-{% block title %}Dr. {{ doctor.user.name }} - Patient List | HMS{% endblock %}
+{% block title %}{{ doctor.user.name }} - Patients - HMS{% endblock %}
 
 {% block content %}
 <div class="container-fluid mt-4">
-    <div class="row mb-4 align-items-center">
+    <div class="row mb-4">
         <div class="col">
-            <h2 class="fw-bold mb-0">
-                <i class="fas fa-user-md text-primary me-2"></i> 
+            <h1 class="page-title">
+                <i class="fas fa-user-md text-primary"></i> 
                 Dr. {{ doctor.user.name }}
-            </h2>
-            <p class="text-muted mb-0">
-                <i class="fas fa-certificate me-1"></i> {{ doctor.specialization }}
+            </h1>
+            <p class="text-muted">
+                <i class="fas fa-briefcase"></i> {{ doctor.specialization }}
                 {% if doctor.license_number %}
-                    <span class="mx-2">|</span> License: {{ doctor.license_number }}
+                    | License: {{ doctor.license_number }}
                 {% endif %}
             </p>
         </div>
         <div class="col-auto">
-            <a href="{{ url_for('main.admin_dashboard') }}" class="btn btn-outline-secondary shadow-sm">
-                <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+            <a href="{{ url_for('main.manage_doctors') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Doctors
             </a>
         </div>
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-bottom py-3">
-            <h5 class="mb-0 fw-bold"><i class="fas fa-users text-muted me-2"></i>Assigned Patients ({{ appointments|length }})</h5>
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <i class="fas fa-users"></i> Patients & Appointments ({{ appointments|length }})
         </div>
-        <div class="card-body p-0">
+        <div class="card-body">
             {% if appointments %}
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
+                    <table class="table table-hover table-striped">
                         <thead class="table-light">
                             <tr>
-                                <th class="ps-4">Patient Name</th>
-                                <th>Contact Information</th>
-                                <th>Next Appointment</th>
+                                <th>#</th>
+                                <th>Patient Name</th>
+                                <th>Patient Email</th>
+                                <th>Appointment Date</th>
+                                <th>Appointment Time</th>
                                 <th>Reason</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {% for appt in appointments %}
+                            {% for appointment in appointments %}
                             <tr>
-                                <td class="ps-4">
-                                    <div class="fw-bold">{{ appt.patient.user.name }}</div>
-                                    <small class="text-muted">Patient ID: #{{ appt.patient.id }}</small>
-                                </td>
-                                <td>{{ appt.patient.user.email }}</td>
+                                <td>{{ loop.index }}</td>
                                 <td>
-                                    <div>{{ appt.date.strftime('%d %b, %Y') }}</div>
-                                    <small class="text-muted">{{ appt.time.strftime('%I:%M %p') }}</small>
+                                    <i class="fas fa-user text-success"></i>
+                                    {{ appointment.patient.user.name }}
                                 </td>
-                                <td><span class="text-muted">{{ appt.reason or 'Consultation' }}</span></td>
+                                <td>{{ appointment.patient.user.email }}</td>
+                                <td>{{ appointment.date.strftime('%d-%m-%Y') }}</td>
+                                <td>{{ appointment.time.strftime('%H:%M') }}</td>
                                 <td>
-                                    <span class="badge {% if appt.status == 'Booked' %}bg-primary-subtle text-primary border-primary-subtle{% else %}bg-light text-dark border{% endif %} border">
-                                        {{ appt.status }}
-                                    </span>
+                                    {% if appointment.reason %}
+                                        {{ appointment.reason[:50] }}{% if appointment.reason|length > 50 %}...{% endif %}
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if appointment.status == 'Booked' %}
+                                        <span class="badge bg-warning">Booked</span>
+                                    {% elif appointment.status == 'Completed' %}
+                                        <span class="badge bg-success">Completed</span>
+                                    {% elif appointment.status == 'Cancelled' %}
+                                        <span class="badge bg-danger">Cancelled</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ appointment.status }}</span>
+                                    {% endif %}
                                 </td>
                             </tr>
                             {% endfor %}
@@ -65,19 +78,32 @@
                     </table>
                 </div>
             {% else %}
-                <div class="text-center py-5">
-                    <i class="fas fa-user-slash fa-3x text-light mb-3"></i>
-                    <p class="text-muted">No patient records found for this doctor.</p>
+                <div class="alert alert-info" role="alert">
+                    <i class="fas fa-info-circle"></i> This doctor has no appointments yet.
                 </div>
             {% endif %}
+
+            <hr>
+            <a href="{{ url_for('main.manage_doctors') }}" class="btn btn-secondary btn-sm">
+                <i class="fas fa-arrow-left"></i> Back to Doctors
+            </a>
         </div>
     </div>
 </div>
 
 <style>
-    /* Professional Styling */
-    .table thead th { font-size: 11px; text-transform: uppercase; color: #636c76; font-weight: 700; border-top: none; }
-    .badge { padding: 6px 10px; font-weight: 600; border-radius: 4px; }
-    .card { border-radius: 8px; }
+    .table-hover tbody tr:hover {
+        background-color: rgba(59, 130, 246, 0.1);
+    }
+
+    .badge {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .page-title {
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+    }
 </style>
 {% endblock %}
